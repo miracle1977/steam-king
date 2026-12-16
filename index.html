@@ -285,25 +285,44 @@
 
 
           <!-- Step 1: Select Services -->
-          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7">
-            <div class="flex items-center justify-between mb-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h3 class="font-display text-lg font-extrabold text-skNavy flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-full bg-skNavy text-skGold text-xs font-extrabold inline-flex items-center justify-center">1</span>
-                Choose Your Services
+                Choose Your Package &amp; Options
               </h3>
-              <span class="text-xs font-semibold text-slate-500">Tap + / − to adjust</span>
+              <span class="text-xs font-semibold text-slate-500">Select 1 base package + add-ons</span>
             </div>
 
             <!-- Category Tabs -->
-            <div class="flex flex-wrap gap-1.5 mb-4" id="quote-cat-tabs">
-              <button type="button" onclick="filterQuoteCatalog('all', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-skNavy text-white">All Services</button>
-              <button type="button" onclick="filterQuoteCatalog('Carpet Cleaning', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Carpet</button>
-              <button type="button" onclick="filterQuoteCatalog('Upholstery Cleaning', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Upholstery</button>
-              <button type="button" onclick="filterQuoteCatalog('Tile & Grout', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Tile &amp; Grout</button>
-              <button type="button" onclick="filterQuoteCatalog('Rug & Exterior', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Rugs &amp; Exterior</button>
+            <div class="flex flex-wrap gap-1.5 mb-5" id="quote-cat-tabs">
+              <button type="button" onclick="filterQuoteCatalog('all', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-skNavy text-white">All Options</button>
+              <button type="button" onclick="filterQuoteCatalog('Basic Clean', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Basic ($119)</button>
+              <button type="button" onclick="filterQuoteCatalog('Premium Deep Clean', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Premium ($149)</button>
+              <button type="button" onclick="filterQuoteCatalog('Platinum Restoration', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Platinum ($199)</button>
+              <button type="button" onclick="filterQuoteCatalog('Additional Options', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Pet &amp; Wool</button>
+              <button type="button" onclick="filterQuoteCatalog('Couch & Upholstery', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Upholstery</button>
             </div>
 
-            <div id="quote-service-list" class="space-y-2.5"></div>
+            <div id="quote-service-list" class="space-y-5"></div>
+
+            <!-- Area Rugs ($45 min up to 18 sq ft, $1.50/sq ft thereafter) -->
+            <div class="mt-5 pt-5 border-t border-slate-200">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="rug-master-toggle" type="checkbox" onchange="toggleSiteRugs(this.checked)" class="mt-1 w-5 h-5 accent-skNavy rounded" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-slate-900">🧺 Area Rugs — $45 min (up to 18 sq ft), $1.50/sq ft thereafter</div>
+                  <div class="text-xs text-slate-500">Enter square footage for each area rug you want cleaned</div>
+                </div>
+              </label>
+
+              <div id="site-rug-panel" class="hidden mt-3 pl-0 sm:pl-8 space-y-2.5">
+                <div id="site-rug-rows" class="space-y-2"></div>
+                <button type="button" onclick="addSiteRugRow()" class="text-xs font-bold text-skNavy bg-white border border-dashed border-slate-400 hover:border-skNavy px-3.5 py-2 rounded-xl transition">
+                  + Add Another Rug
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Step 2: Date & Arrival Window -->
@@ -657,75 +676,230 @@
       console.warn("Firebase init notice:", e);
     }
 
+        const PACKAGE_DETAILS = {
+      "Basic Clean": {
+        badge: "Routine & Move-Outs",
+        bullets: [
+          "Hot-water extraction (220°F steam)",
+          "Light spot treatment & quick-dry airflow",
+          "Addtl. Rooms (<150 sq ft): $40 ea • Large (>150 sq ft): $55 ea",
+          "Stairs: $25 per flight"
+        ]
+      },
+      "Premium Deep Clean": {
+        badge: "Most Popular",
+        bullets: [
+          "Everything in Basic PLUS deep fiber scrub/agitation",
+          "Pet-safe enzyme treatment, deodorizer & high-heat rinse",
+          "Addtl. Rooms (<150 sq ft): $55 ea • Large (>150 sq ft): $70 ea",
+          "Stairs: $35 per flight"
+        ]
+      },
+      "Platinum Restoration": {
+        badge: "Full Service",
+        bullets: [
+          "Everything in Premium PLUS carpet protector INCLUDED (saves $40–$50)",
+          "Sub-surface pet extraction & accelerated fast-dry service",
+          "Addtl. Rooms (<150 sq ft): $85 ea • Large (>150 sq ft): $99 ea",
+          "Stairs: $25 per flight"
+        ]
+      }
+    };
+
     const QUOTE_CATALOG = [
-      { id: "pb_1", name: "Carpet cleaning - 2 rooms", category: "Carpet Cleaning", price: 149.00, desc: "Deep hot-water extraction for 2 rooms", qty: 0 },
-      { id: "pb_3", name: "Carpet cleaning - 3 rooms", category: "Carpet Cleaning", price: 189.00, desc: "Most popular package — 3 rooms steam cleaned", qty: 0 },
-      { id: "pb_4", name: "Carpet cleaning - 4 rooms", category: "Carpet Cleaning", price: 219.00, desc: "Full-level 4-room carpet steam extraction", qty: 0 },
-      { id: "pb_5", name: "Carpet cleaning - 2 Units - 4 rooms each", category: "Carpet Cleaning", price: 460.00, desc: "Multi-unit / large home package (8 rooms total)", qty: 0 },
-      { id: "pb_6", name: "Furniture cleaning - sofa", category: "Upholstery Cleaning", price: 89.00, desc: "Standard 3-cushion sofa deep clean", qty: 0 },
-      { id: "pb_11", name: "Upholstery cleaning - sectional", category: "Upholstery Cleaning", price: 149.00, desc: "L-shape or U-shape sectional steam clean", qty: 0 },
-      { id: "pb_12", name: "Upholstery cleaning - loveseat / mattress", category: "Upholstery Cleaning", price: 69.00, desc: "Sanitizing hot-water extraction", qty: 0 },
-      { id: "pb_7", name: "Furniture cleaning - chairs", category: "Upholstery Cleaning", price: 39.00, desc: "Recliner, accent chair, or dining chair", qty: 0 },
-      { id: "pb_8", name: "Tile & Grout Deep Clean (per 100 sq ft)", category: "Tile & Grout", price: 85.00, desc: "High-pressure rotary steam & grout restoration ($0.85/sq ft)", qty: 0 },
-      { id: "pb_9", name: "Area Rug Cleaning (8x10)", category: "Rug & Exterior", price: 95.00, desc: "Gentle pH-balanced area rug wash", qty: 0 },
-      { id: "pb_10", name: "Window & Exterior Wash", category: "Rug & Exterior", price: 175.00, desc: "Exterior pressure wash & glass cleaning", qty: 0 }
+      // Basic Clean
+      { id: "b_base", name: "Basic Clean — 2 Rooms/Hallway or 1 Lg Room/Hallway (<150 sq ft)", category: "Basic Clean", price: 119.00, desc: "Base package (select one main package)", isMainPackage: true, maxQty: 1, qty: 0 },
+      { id: "b_add", name: "Basic — Additional Rooms (<150 sq ft)", category: "Basic Clean", price: 40.00, desc: "$40 each under 150 sq ft", qty: 0 },
+      { id: "b_over", name: "Basic — Additional Large Rooms (>150 sq ft)", category: "Basic Clean", price: 55.00, desc: "$55 per room over 150 sq ft", qty: 0 },
+      { id: "b_stair", name: "Basic — Stairs", category: "Basic Clean", price: 25.00, desc: "$25 per flight", qty: 0 },
+
+      // Premium Deep Clean
+      { id: "p_base", name: "Premium Deep Clean — 2 Rooms/Hallway or 1 Lg Room/Hallway (<150 sq ft)", category: "Premium Deep Clean", price: 149.00, desc: "Most popular base package (select one main package)", isMainPackage: true, maxQty: 1, qty: 0 },
+      { id: "p_add", name: "Premium — Additional Rooms (<150 sq ft)", category: "Premium Deep Clean", price: 55.00, desc: "$55 each under 150 sq ft", qty: 0 },
+      { id: "p_over", name: "Premium — Additional Large Rooms (>150 sq ft)", category: "Premium Deep Clean", price: 70.00, desc: "$70 per room over 150 sq ft", qty: 0 },
+      { id: "p_stair", name: "Premium — Stairs", category: "Premium Deep Clean", price: 35.00, desc: "$35 per flight", qty: 0 },
+
+      // Platinum Restoration
+      { id: "plat_base", name: "Platinum Restoration — 2 Rooms/Hallway or 1 Lg Room/Hallway (<150 sq ft)", category: "Platinum Restoration", price: 199.00, desc: "Full-service base package (select one main package)", isMainPackage: true, maxQty: 1, qty: 0 },
+      { id: "plat_add", name: "Platinum — Additional Rooms (<150 sq ft)", category: "Platinum Restoration", price: 85.00, desc: "$85 each under 150 sq ft", qty: 0 },
+      { id: "plat_over", name: "Platinum — Additional Large Rooms (>150 sq ft)", category: "Platinum Restoration", price: 99.00, desc: "$99 per room over 150 sq ft", qty: 0 },
+      { id: "plat_stair", name: "Platinum — Stairs", category: "Platinum Restoration", price: 25.00, desc: "$25 per flight", qty: 0 },
+
+      // Additional Options
+      { id: "pet_std", name: "Heavy Pet Contamination (Standard)", category: "Additional Options", price: 35.00, desc: "Targeted treatment for standard pet spots", qty: 0 },
+      { id: "pet_over", name: "Heavy Pet Contamination (Oversized)", category: "Additional Options", price: 50.00, desc: "Heavy/oversized pet contamination treatment", qty: 0 },
+      { id: "wool_std", name: "Wool/Berber Specialty (Standard)", category: "Additional Options", price: 40.00, desc: "Specialty fiber care (Standard)", qty: 0 },
+      { id: "wool_over", name: "Wool/Berber Specialty (Oversized)", category: "Additional Options", price: 60.00, desc: "Specialty fiber care (Oversized)", qty: 0 },
+
+      // Couch & Upholstery
+      { id: "csm", name: "Couch (Up to 90 in)", category: "Couch & Upholstery", price: 69.00, desc: "Upholstery cleaning up to 90 inches", qty: 0 },
+      { id: "clg", name: "Couch (Over 90 in)", category: "Couch & Upholstery", price: 119.00, desc: "Upholstery cleaning over 90 inches", qty: 0 },
+      { id: "sec", name: "Sectional (per section)", category: "Couch & Upholstery", price: 59.00, desc: "$59 per section", qty: 0 },
+      { id: "love", name: "Loveseat", category: "Couch & Upholstery", price: 59.00, desc: "Loveseat upholstery cleaning", qty: 0 },
+      { id: "chair", name: "Chair", category: "Couch & Upholstery", price: 49.00, desc: "Single chair upholstery cleaning", qty: 0 }
     ];
 
     let activeQuoteCategory = "all";
+    let siteRugSqfts = [0];
+
+    function calcRugPrice(sqft) {
+      const n = Number(sqft) || 0;
+      if (n <= 0) return 0;
+      return n <= 18 ? 45 : 45 + ((n - 18) * 1.50);
+    }
+
+    function getSelectedRugs() {
+      const toggle = document.getElementById("rug-master-toggle");
+      if (!toggle || !toggle.checked) return [];
+      return siteRugSqfts
+        .map((sqft, idx) => ({ sqft: Number(sqft) || 0, index: idx + 1, price: calcRugPrice(sqft) }))
+        .filter(r => r.sqft > 0);
+    }
+
+    function renderSiteRugs() {
+      const rowsEl = document.getElementById("site-rug-rows");
+      if (!rowsEl) return;
+      rowsEl.innerHTML = siteRugSqfts.map((sqft, idx) => {
+        const amt = calcRugPrice(sqft);
+        return `
+          <div class="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-skNavy">Rug #${idx + 1}:</span>
+            <input type="number" min="1" step="0.5" value="${sqft || ""}" placeholder="Sq Ft"
+              oninput="updateSiteRugSqft(${idx}, this.value)"
+              class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+            <span class="text-xs text-slate-500">sq ft</span>
+            <span class="ml-auto text-xs font-extrabold text-skNavy">${amt > 0 ? "$" + amt.toFixed(2) : "$45 min"}</span>
+            ${siteRugSqfts.length > 1 ? `<button type="button" onclick="removeSiteRugRow(${idx})" class="text-red-600 font-bold px-1.5 text-sm">✕</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleSiteRugs = function(checked) {
+      const panel = document.getElementById("site-rug-panel");
+      if (panel) panel.classList.toggle("hidden", !checked);
+      if (checked && siteRugSqfts.length === 0) siteRugSqfts = [0];
+      renderSiteRugs();
+      updateQuoteSummary();
+    };
+
+    window.addSiteRugRow = function() {
+      siteRugSqfts.push(0);
+      renderSiteRugs();
+    };
+
+    window.removeSiteRugRow = function(idx) {
+      siteRugSqfts.splice(idx, 1);
+      if (siteRugSqfts.length === 0) siteRugSqfts = [0];
+      renderSiteRugs();
+      updateQuoteSummary();
+    };
+
+    window.updateSiteRugSqft = function(idx, val) {
+      siteRugSqfts[idx] = val;
+      renderSiteRugs();
+      updateQuoteSummary();
+    };
 
     function renderQuoteCatalog() {
       const container = document.getElementById("quote-service-list");
       if (!container) return;
-      const items = QUOTE_CATALOG.filter(i => activeQuoteCategory === "all" || i.category === activeQuoteCategory);
 
-      container.innerHTML = items.map(item => `
-        <div class="bg-white rounded-2xl p-3.5 border ${item.qty > 0 ? 'border-skGold ring-1 ring-skGold/40' : 'border-slate-200'} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0">
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-sm text-slate-900 break-words">${item.name}</div>
-            <div class="text-xs text-slate-500">${item.desc}</div>
+      const categories = activeQuoteCategory === "all"
+        ? Object.keys(PACKAGE_DETAILS).concat(["Additional Options", "Couch & Upholstery"])
+        : [activeQuoteCategory];
+
+      container.innerHTML = categories.map(cat => {
+        const items = QUOTE_CATALOG.filter(i => i.category === cat);
+        const pkgInfo = PACKAGE_DETAILS[cat];
+
+        const headerHtml = pkgInfo ? `
+          <div class="bg-skNavy text-white rounded-2xl p-3.5 mb-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-sm text-skGold">${cat}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200">${pkgInfo.badge}</span>
+            </div>
+            <ul class="mt-2 space-y-1 text-xs text-slate-300 list-disc pl-4">
+              ${pkgInfo.bullets.map(b => `<li>${b}</li>`).join("")}
+            </ul>
           </div>
-          <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-            <span class="font-extrabold text-sm text-skNavy">$${item.price.toFixed(0)}</span>
-            <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
-              <button type="button" onclick="adjustQuoteQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-800 font-bold text-sm shadow-sm hover:bg-slate-200">−</button>
-              <span class="w-6 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
-              <button type="button" onclick="adjustQuoteQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-skNavy text-skGold font-bold text-sm shadow-sm hover:opacity-90">+</button>
+        ` : `
+          <div class="font-display font-extrabold text-xs uppercase tracking-wider text-skNavy mb-2">${cat}</div>
+        `;
+
+        const rowsHtml = items.map(item => `
+          <div class="bg-white rounded-2xl p-3.5 border ${item.qty > 0 ? 'border-skGold ring-1 ring-skGold/40' : 'border-slate-200'} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0 mb-2">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-sm text-slate-900 break-words">${item.name}</div>
+              <div class="text-xs text-slate-500">${item.desc}</div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+              <span class="font-extrabold text-sm text-skNavy">$${item.price.toFixed(0)}</span>
+              <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
+                <button type="button" onclick="adjustQuoteQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-800 font-bold text-sm shadow-sm hover:bg-slate-200">−</button>
+                <span class="w-6 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+                <button type="button" onclick="adjustQuoteQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-skNavy text-skGold font-bold text-sm shadow-sm hover:opacity-90">+</button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `).join("");
+
+        return `<div class="min-w-0">${headerHtml}${rowsHtml}</div>`;
+      }).join("");
     }
 
     function updateQuoteSummary() {
       const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const rugs = getSelectedRugs();
       const summaryBox = document.getElementById("quote-summary-items");
       const totalEl = document.getElementById("quote-total-display");
 
-      if (!selected.length) {
-        summaryBox.innerHTML = `<p class="text-slate-400 text-xs">Select one or more services on the left to calculate your instant price.</p>`;
+      if (!selected.length && !rugs.length) {
+        summaryBox.innerHTML = `<p class="text-slate-400 text-xs">Select a package or add-on on the left to calculate your instant price.</p>`;
         totalEl.textContent = "$0.00";
         return;
       }
 
       let total = 0;
-      summaryBox.innerHTML = selected.map(item => {
+      const lines = [];
+
+      selected.forEach(item => {
         const lineTotal = item.qty * item.price;
         total += lineTotal;
-        return `
-          <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/10">
+        lines.push(`
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-white/10">
             <span class="text-slate-200">${item.qty} × ${item.name}</span>
-            <span class="font-bold text-white">$${lineTotal.toFixed(2)}</span>
+            <span class="font-bold text-white shrink-0">$${lineTotal.toFixed(2)}</span>
           </div>
-        `;
-      }).join("");
+        `);
+      });
 
+      rugs.forEach(r => {
+        total += r.price;
+        lines.push(`
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-white/10">
+            <span class="text-slate-200">Area Rug #${r.index} (${r.sqft} sq ft)</span>
+            <span class="font-bold text-white shrink-0">$${r.price.toFixed(2)}</span>
+          </div>
+        `);
+      });
+
+      summaryBox.innerHTML = lines.join("");
       totalEl.textContent = `$${total.toFixed(2)}`;
     }
 
     window.adjustQuoteQty = function(id, delta) {
       const item = QUOTE_CATALOG.find(i => i.id === id);
       if (!item) return;
-      item.qty = Math.max(0, item.qty + delta);
+      const nextQty = Math.max(0, item.qty + delta);
+      if (item.isMainPackage && nextQty > 0) {
+        QUOTE_CATALOG.filter(i => i.isMainPackage && i.id !== id).forEach(other => {
+          other.qty = 0;
+        });
+        item.qty = 1;
+      } else {
+        item.qty = nextQty;
+      }
       renderQuoteCatalog();
       updateQuoteSummary();
     };
@@ -742,15 +916,31 @@
     window.submitDirectBooking = async function(e) {
       e.preventDefault();
       const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const rugs = getSelectedRugs();
       const feedback = document.getElementById("bk-feedback");
       const btn = document.getElementById("bk-submit-btn");
 
-      if (!selected.length) {
+      if (!selected.length && !rugs.length) {
         feedback.className = "rounded-2xl p-4 text-xs bg-red-500/20 border border-red-400 text-red-200";
-        feedback.textContent = "Please select at least one cleaning service before confirming your appointment.";
+        feedback.textContent = "Please select at least one package or cleaning option before confirming your appointment.";
         feedback.classList.remove("hidden");
         return;
       }
+
+      const combinedServices = [
+        ...selected.map(s => ({
+          name: s.name,
+          qty: s.qty,
+          price: s.price,
+          description: s.desc
+        })),
+        ...rugs.map(r => ({
+          name: `Area Rug #${r.index} (${r.sqft} sq ft)`,
+          qty: 1,
+          price: Number(r.price.toFixed(2)),
+          description: "$45 min up to 18 sq ft, $1.50/sq ft thereafter"
+        }))
+      ];
 
       const [timeFrom, timeTo] = (document.getElementById("bk-window").value || "9:00 am|11:30 am").split("|");
       const bookingPayload = {
@@ -769,13 +959,8 @@
         timeFrom,
         timeTo,
         notes: document.getElementById("bk-notes").value.trim(),
-        services: selected.map(s => ({
-          name: s.name,
-          qty: s.qty,
-          price: s.price,
-          description: s.desc
-        })),
-        estimatedTotal: selected.reduce((sum, s) => sum + s.qty * s.price, 0),
+        services: combinedServices,
+        estimatedTotal: combinedServices.reduce((sum, s) => sum + s.qty * s.price, 0),
         createdAt: serverTimestamp()
       };
 
@@ -791,7 +976,13 @@
         feedback.classList.remove("hidden");
         document.getElementById("sk-booking-form").reset();
         QUOTE_CATALOG.forEach(i => { i.qty = 0; });
+        siteRugSqfts = [0];
+        const rugToggle = document.getElementById("rug-master-toggle");
+        if (rugToggle) rugToggle.checked = false;
+        const rugPanel = document.getElementById("site-rug-panel");
+        if (rugPanel) rugPanel.classList.add("hidden");
         renderQuoteCatalog();
+        renderSiteRugs();
         updateQuoteSummary();
       } catch (err) {
         feedback.className = "rounded-2xl p-4 text-xs bg-amber-500/20 border border-amber-400 text-amber-200";
