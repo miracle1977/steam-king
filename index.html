@@ -652,11 +652,300 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- 1. SYNCHRONOUS QUOTE UI & MAP SCRIPT (NEVER BLOCKED BY MODULE IMPORTS) -->
+  <script>
+    const PACKAGE_DETAILS = {
+      "Basic Clean": {
+        badge: "Routine & Move-Outs",
+        bullets: [
+          "Hot-water extraction (220°F steam)",
+          "Light spot treatment & quick-dry airflow",
+          "Addtl. Rooms (<150 sq ft): $40 ea • Large (>150 sq ft): $55 ea",
+          "Stairs: $25 per flight"
+        ]
+      },
+      "Premium Deep Clean": {
+        badge: "Most Popular",
+        bullets: [
+          "Everything in Basic PLUS deep fiber scrub/agitation",
+          "Pet-safe enzyme treatment, deodorizer & high-heat rinse",
+          "Addtl. Rooms (<150 sq ft): $55 ea • Large (>150 sq ft): $70 ea",
+          "Stairs: $35 per flight"
+        ]
+      },
+      "Platinum Restoration": {
+        badge: "Full Service",
+        bullets: [
+          "Everything in Premium PLUS carpet protector INCLUDED (saves $40–$50)",
+          "Sub-surface pet extraction & accelerated fast-dry service",
+          "Addtl. Rooms (<150 sq ft): $85 ea • Large (>150 sq ft): $99 ea",
+          "Stairs: $25 per flight"
+        ]
+      }
+    };
+
+    const QUOTE_CATALOG = [
+      { id: "b_base", name: "Basic Clean — 2 Rooms/Hallway or 1 Lg Room/Hallway (<150 sq ft)", category: "Basic Clean", price: 119.00, desc: "Base package (select one main package)", isMainPackage: true, qty: 0 },
+      { id: "b_add", name: "Basic — Additional Rooms (<150 sq ft)", category: "Basic Clean", price: 40.00, desc: "$40 each under 150 sq ft", qty: 0 },
+      { id: "b_over", name: "Basic — Additional Large Rooms (>150 sq ft)", category: "Basic Clean", price: 55.00, desc: "$55 per room over 150 sq ft", qty: 0 },
+      { id: "b_stair", name: "Basic — Stairs", category: "Basic Clean", price: 25.00, desc: "$25 per flight", qty: 0 },
+
+      { id: "p_base", name: "Premium Deep Clean — 2 Rooms/Hallway or 1 Lg Room/Hallway (<150 sq ft)", category: "Premium Deep Clean", price: 149.00, desc: "Most popular base package (select one main package)", isMainPackage: true, qty: 0 },
+      { id: "p_add", name: "Premium — Additional Rooms (<150 sq ft)", category: "Premium Deep Clean", price: 55.00, desc: "$55 each under 150 sq ft", qty: 0 },
+      { id: "p_over", name: "Premium — Additional Large Rooms (>150 sq ft)", category: "Premium Deep Clean", price: 70.00, desc: "$70 per room over 150 sq ft", qty: 0 },
+      { id: "p_stair", name: "Premium — Stairs", category: "Premium Deep Clean", price: 35.00, desc: "$35 per flight", qty: 0 },
+
+      { id: "plat_base", name: "Platinum Restoration — 2 Rooms/Hallway or 1 Lg Room/Hallway (<150 sq ft)", category: "Platinum Restoration", price: 199.00, desc: "Full-service base package (select one main package)", isMainPackage: true, qty: 0 },
+      { id: "plat_add", name: "Platinum — Additional Rooms (<150 sq ft)", category: "Platinum Restoration", price: 85.00, desc: "$85 each under 150 sq ft", qty: 0 },
+      { id: "plat_over", name: "Platinum — Additional Large Rooms (>150 sq ft)", category: "Platinum Restoration", price: 99.00, desc: "$99 per room over 150 sq ft", qty: 0 },
+      { id: "plat_stair", name: "Platinum — Stairs", category: "Platinum Restoration", price: 25.00, desc: "$25 per flight", qty: 0 },
+
+      { id: "pet_std", name: "Heavy Pet Contamination (Standard)", category: "Additional Options", price: 35.00, desc: "Targeted treatment for standard pet spots", qty: 0 },
+      { id: "pet_over", name: "Heavy Pet Contamination (Oversized)", category: "Additional Options", price: 50.00, desc: "Heavy/oversized pet contamination treatment", qty: 0 },
+      { id: "wool_std", name: "Wool/Berber Specialty (Standard)", category: "Additional Options", price: 40.00, desc: "Specialty fiber care (Standard)", qty: 0 },
+      { id: "wool_over", name: "Wool/Berber Specialty (Oversized)", category: "Additional Options", price: 60.00, desc: "Specialty fiber care (Oversized)", qty: 0 },
+
+      { id: "csm", name: "Couch (Up to 90 in)", category: "Couch & Upholstery", price: 69.00, desc: "Upholstery cleaning up to 90 inches", qty: 0 },
+      { id: "clg", name: "Couch (Over 90 in)", category: "Couch & Upholstery", price: 119.00, desc: "Upholstery cleaning over 90 inches", qty: 0 },
+      { id: "sec", name: "Sectional (per section)", category: "Couch & Upholstery", price: 59.00, desc: "$59 per section", qty: 0 },
+      { id: "love", name: "Loveseat", category: "Couch & Upholstery", price: 59.00, desc: "Loveseat upholstery cleaning", qty: 0 },
+      { id: "chair", name: "Chair", category: "Couch & Upholstery", price: 49.00, desc: "Single chair upholstery cleaning", qty: 0 }
+    ];
+
+    let activeQuoteCategory = "all";
+    let siteRugSqfts = [0];
+    const expandedPackages = {
+      "Basic Clean": false,
+      "Premium Deep Clean": true,
+      "Platinum Restoration": false
+    };
+
+    function calcRugPrice(sqft) {
+      const n = Number(sqft) || 0;
+      if (n <= 0) return 0;
+      return n <= 18 ? 45 : 45 + ((n - 18) * 1.50);
+    }
+
+    function getSelectedRugs() {
+      const toggle = document.getElementById("rug-master-toggle");
+      if (!toggle || !toggle.checked) return [];
+      return siteRugSqfts
+        .map((sqft, idx) => ({ sqft: Number(sqft) || 0, index: idx + 1, price: calcRugPrice(sqft) }))
+        .filter(r => r.sqft > 0);
+    }
+
+    function renderSiteRugs() {
+      const rowsEl = document.getElementById("site-rug-rows");
+      if (!rowsEl) return;
+      rowsEl.innerHTML = siteRugSqfts.map((sqft, idx) => {
+        const amt = calcRugPrice(sqft);
+        return `
+          <div class="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-skNavy">Rug #${idx + 1}:</span>
+            <input type="number" min="1" step="0.5" value="${sqft || ""}" placeholder="Sq Ft"
+              oninput="updateSiteRugSqft(${idx}, this.value)"
+              class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+            <span class="text-xs text-slate-500">sq ft</span>
+            <span class="ml-auto text-xs font-extrabold text-skNavy">${amt > 0 ? "$" + amt.toFixed(2) : "$45 min"}</span>
+            ${siteRugSqfts.length > 1 ? `<button type="button" onclick="removeSiteRugRow(${idx})" class="text-red-600 font-bold px-1.5 text-sm">✕</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSiteRugs(checked) {
+      const panel = document.getElementById("site-rug-panel");
+      if (panel) panel.classList.toggle("hidden", !checked);
+      if (checked && siteRugSqfts.length === 0) siteRugSqfts = [0];
+      renderSiteRugs();
+      updateQuoteSummary();
+    }
+
+    function addSiteRugRow() {
+      siteRugSqfts.push(0);
+      renderSiteRugs();
+    }
+
+    function removeSiteRugRow(idx) {
+      siteRugSqfts.splice(idx, 1);
+      if (siteRugSqfts.length === 0) siteRugSqfts = [0];
+      renderSiteRugs();
+      updateQuoteSummary();
+    }
+
+    function updateSiteRugSqft(idx, val) {
+      siteRugSqfts[idx] = val;
+      renderSiteRugs();
+      updateQuoteSummary();
+    }
+
+    function renderQuoteCatalog() {
+      const container = document.getElementById("quote-service-list");
+      if (!container) return;
+
+      const categories = activeQuoteCategory === "all"
+        ? Object.keys(PACKAGE_DETAILS).concat(["Additional Options", "Couch & Upholstery"])
+        : [activeQuoteCategory];
+
+      container.innerHTML = categories.map(cat => {
+        const items = QUOTE_CATALOG.filter(i => i.category === cat);
+        const pkgInfo = PACKAGE_DETAILS[cat];
+
+        const isExpanded = Boolean(
+          activeQuoteCategory !== "all" ||
+          items.some(i => i.qty > 0) ||
+          expandedPackages[cat]
+        );
+
+        const headerHtml = pkgInfo ? `
+          <button type="button" onclick="togglePackageAccordion('${cat}')" class="w-full text-left bg-skNavy hover:bg-skSlate text-white rounded-2xl p-3.5 mb-2.5 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-extrabold text-sm text-skGold">${cat}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200">${pkgInfo.badge}</span>
+              </div>
+              <span class="text-xs font-bold text-skGold shrink-0">${isExpanded ? "Hide Options ▲" : "Select & Expand ▼"}</span>
+            </div>
+            <ul class="mt-2 space-y-1 text-xs text-slate-300 list-disc pl-4">
+              ${pkgInfo.bullets.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </button>
+        ` : `
+          <div class="font-display font-extrabold text-xs uppercase tracking-wider text-skNavy mb-2">${cat}</div>
+        `;
+
+        const rowsHtml = (!pkgInfo || isExpanded) ? items.map(item => `
+          <div class="bg-white rounded-2xl p-3.5 border ${item.qty > 0 ? 'border-skGold ring-1 ring-skGold/40' : 'border-slate-200'} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0 mb-2">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-sm text-slate-900 break-words">${item.name}</div>
+              <div class="text-xs text-slate-500">${item.desc}</div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+              <span class="font-extrabold text-sm text-skNavy">$${item.price.toFixed(0)}</span>
+              <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
+                <button type="button" onclick="adjustQuoteQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-800 font-bold text-sm shadow-sm hover:bg-slate-200">−</button>
+                <span class="w-6 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+                <button type="button" onclick="adjustQuoteQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-skNavy text-skGold font-bold text-sm shadow-sm hover:opacity-90">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("") : "";
+
+        return `<div class="min-w-0">${headerHtml}${rowsHtml}</div>`;
+      }).join("");
+    }
+
+    function updateQuoteSummary() {
+      const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const rugs = getSelectedRugs();
+      const summaryBox = document.getElementById("quote-summary-items");
+      const totalEl = document.getElementById("quote-total-display");
+
+      if (!selected.length && !rugs.length) {
+        summaryBox.innerHTML = `<p class="text-slate-400 text-xs">Select a package or add-on on the left to calculate your instant price.</p>`;
+        totalEl.textContent = "$0.00";
+        return;
+      }
+
+      let total = 0;
+      const lines = [];
+
+      selected.forEach(item => {
+        const lineTotal = item.qty * item.price;
+        total += lineTotal;
+        lines.push(`
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-white/10">
+            <span class="text-slate-200">${item.qty} × ${item.name}</span>
+            <span class="font-bold text-white shrink-0">$${lineTotal.toFixed(2)}</span>
+          </div>
+        `);
+      });
+
+      rugs.forEach(r => {
+        total += r.price;
+        lines.push(`
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-white/10">
+            <span class="text-slate-200">Area Rug #${r.index} (${r.sqft} sq ft)</span>
+            <span class="font-bold text-white shrink-0">$${r.price.toFixed(2)}</span>
+          </div>
+        `);
+      });
+
+      summaryBox.innerHTML = lines.join("");
+      totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    function adjustQuoteQty(id, delta) {
+      const item = QUOTE_CATALOG.find(i => i.id === id);
+      if (!item) return;
+      const nextQty = Math.max(0, item.qty + delta);
+      if (item.isMainPackage && nextQty > 0) {
+        QUOTE_CATALOG.filter(i => i.isMainPackage && i.id !== id).forEach(other => {
+          other.qty = 0;
+        });
+        item.qty = 1;
+      } else {
+        item.qty = nextQty;
+      }
+      renderQuoteCatalog();
+      updateQuoteSummary();
+    }
+
+    function togglePackageAccordion(cat) {
+      expandedPackages[cat] = !expandedPackages[cat];
+      renderQuoteCatalog();
+    }
+
+    function filterQuoteCatalog(cat, btn) {
+      activeQuoteCategory = cat;
+      document.querySelectorAll(".qcat-btn").forEach(b => {
+        b.className = "qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700";
+      });
+      if (btn) {
+        btn.className = "qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-skNavy text-white";
+      }
+      renderQuoteCatalog();
+    }
+
+    // Render immediately as soon as script executes
+    renderQuoteCatalog();
+    renderSiteRugs();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const dateInput = document.getElementById("bk-date");
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().slice(0, 10);
+        dateInput.value = tomorrow;
+      }
+      renderQuoteCatalog();
+      renderSiteRugs();
+
+      const mapEl = document.getElementById("service-map");
+      if (mapEl && window.L) {
+        const map = L.map("service-map", { scrollWheelZoom: false }).setView([39.2432, -76.6972], 9);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+        [
+          { lat: 39.2432, lng: -76.6972, name: "Baltimore County", sub: "Halethorpe, Catonsville, Towson" },
+          { lat: 38.9784, lng: -76.4922, name: "Anne Arundel County", sub: "Annapolis, Glen Burnie, Crofton" },
+          { lat: 39.2673, lng: -76.7983, name: "Howard County", sub: "Columbia, Ellicott City" },
+          { lat: 39.0830, lng: -77.1525, name: "Montgomery County", sub: "Silver Spring, Rockville, Bethesda" },
+          { lat: 38.8975, lng: -76.8300, name: "Prince George's County", sub: "Bowie, Hyattsville, Upper Marlboro" }
+        ].forEach(c => {
+          L.marker([c.lat, c.lng]).addTo(map).bindPopup(`<strong>${c.name}</strong><br><span style="font-size:12px;">${c.sub}</span>`);
+        });
+      }
+    });
+  </script>
+
+  <!-- 2. FIREBASE BOOKING SUBMISSION MODULE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // PASTE YOUR steam-king-crm FIREBASE CONFIG HERE:
     const STEAM_KING_FIREBASE_CONFIG = {
       apiKey: "PASTE_YOUR_STEAM_KING_CRM_API_KEY",
       authDomain: "steam-king-crm.firebaseapp.com",
@@ -675,6 +964,88 @@
     } catch (e) {
       console.warn("Firebase init notice:", e);
     }
+
+    window.submitDirectBooking = async function(e) {
+      e.preventDefault();
+      const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const rugs = getSelectedRugs();
+      const feedback = document.getElementById("bk-feedback");
+      const btn = document.getElementById("bk-submit-btn");
+
+      if (!selected.length && !rugs.length) {
+        feedback.className = "rounded-2xl p-4 text-xs bg-red-500/20 border border-red-400 text-red-200";
+        feedback.textContent = "Please select at least one package or cleaning option before confirming your appointment.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      const combinedServices = [
+        ...selected.map(s => ({
+          name: s.name,
+          qty: s.qty,
+          price: s.price,
+          description: s.desc
+        })),
+        ...rugs.map(r => ({
+          name: `Area Rug #${r.index} (${r.sqft} sq ft)`,
+          qty: 1,
+          price: Number(r.price.toFixed(2)),
+          description: "$45 min up to 18 sq ft, $1.50/sq ft thereafter"
+        }))
+      ];
+
+      const [timeFrom, timeTo] = (document.getElementById("bk-window").value || "9:00 am|11:30 am").split("|");
+      const bookingPayload = {
+        status: "new",
+        imported: false,
+        source: "steam-king.com",
+        firstName: document.getElementById("bk-first").value.trim(),
+        lastName: document.getElementById("bk-last").value.trim(),
+        mobilePhone: document.getElementById("bk-phone").value.trim(),
+        email: document.getElementById("bk-email").value.trim(),
+        street: document.getElementById("bk-street").value.trim(),
+        city: document.getElementById("bk-city").value.trim(),
+        state: document.getElementById("bk-state").value.trim().toUpperCase() || "MD",
+        zip: document.getElementById("bk-zip").value.trim(),
+        dateFrom: document.getElementById("bk-date").value,
+        timeFrom,
+        timeTo,
+        notes: document.getElementById("bk-notes").value.trim(),
+        services: combinedServices,
+        estimatedTotal: combinedServices.reduce((sum, s) => sum + s.qty * s.price, 0),
+        createdAt: serverTimestamp()
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Sending to Steam King Dispatch...</span>`;
+
+      try {
+        if (!db) throw new Error("Firebase config not yet added.");
+        await addDoc(collection(db, "artifacts", "steam-king-crm", "public", "data", "online_bookings"), bookingPayload);
+
+        feedback.className = "rounded-2xl p-4 text-xs bg-emerald-500/20 border border-emerald-400 text-emerald-200";
+        feedback.innerHTML = `<strong>Appointment Request Received!</strong> Thank you, ${bookingPayload.firstName}. Your booking for <strong>${bookingPayload.dateFrom} (${timeFrom} – ${timeTo})</strong> has been sent straight to our Steam King schedule. We will text ${bookingPayload.mobilePhone} shortly to confirm.`;
+        feedback.classList.remove("hidden");
+        document.getElementById("sk-booking-form").reset();
+        QUOTE_CATALOG.forEach(i => { i.qty = 0; });
+        siteRugSqfts = [0];
+        const rugToggle = document.getElementById("rug-master-toggle");
+        if (rugToggle) rugToggle.checked = false;
+        const rugPanel = document.getElementById("site-rug-panel");
+        if (rugPanel) rugPanel.classList.add("hidden");
+        renderQuoteCatalog();
+        renderSiteRugs();
+        updateQuoteSummary();
+      } catch (err) {
+        feedback.className = "rounded-2xl p-4 text-xs bg-amber-500/20 border border-amber-400 text-amber-200";
+        feedback.innerHTML = `Could not submit automatically (${err.message}). Please call or text us directly at <a href="tel:4107560888" class="underline font-bold">(410) 756-0888</a> and we'll lock in your spot right away!`;
+        feedback.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i><span>Confirm Appointment Request</span>`;
+      }
+    };
+  </script>
 
         const PACKAGE_DETAILS = {
       "Basic Clean": {
