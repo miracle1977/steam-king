@@ -741,6 +741,11 @@
 
     let activeQuoteCategory = "all";
     let siteRugSqfts = [0];
+    const expandedPackages = {
+      "Basic Clean": false,
+      "Premium Deep Clean": true,
+      "Platinum Restoration": false
+    };
 
     function calcRugPrice(sqft) {
       const n = Number(sqft) || 0;
@@ -816,7 +821,7 @@
         const isExpanded = Boolean(
           activeQuoteCategory !== "all" ||
           items.some(i => i.qty > 0) ||
-          cat === "Premium Deep Clean"
+          expandedPackages[cat]
         );
 
         const headerHtml = pkgInfo ? `
@@ -851,7 +856,7 @@
               </div>
             </div>
           </div>
-        `).join("");
+        `).join("") : "";
 
         return `<div class="min-w-0">${headerHtml}${rowsHtml}</div>`;
       }).join("");
@@ -910,6 +915,113 @@
         item.qty = nextQty;
       }
       renderQuoteCatalog();
+      updateQuoteSummary();
+    };
+
+    window.togglePackageAccordion = function(cat) {
+      expandedPackages[cat] = !expandedPackages[cat];
+      renderQuoteCatalog();
+    };
+
+    window.filterQuoteCatalog = function(cat, btn) {
+      activeQuoteCategory = cat;
+      document.querySelectorAll(".qcat-btn").forEach(b => {
+        b.className = "qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700";
+      });
+      btn.className = "qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-skNavy text-white";
+      renderQuoteCatalog();
+    };
+
+    window.submitDirectBooking = async function(e) {
+      e.preventDefault();
+      const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const rugs = getSelectedRugs();
+      const feedback = document.getElementById("bk-feedback");
+      const btn = document.getElementById("bk-submit-btn");
+
+      if (!selected.length && !rugs.length) {
+        feedback.className = "rounded-2xl p-4 text-xs bg-red-500/20 border border-red-400 text-red-200";
+        feedback.textContent = "Please select at least one package or cleaning option before confirming your appointment.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      const combinedServices = [
+        ...selected.map(s => ({
+          name: s.name,
+          qty: s.qty,
+          price: s.price,
+          description: s.desc
+        })),
+        ...rugs.map(r => ({
+          name: `Area Rug #${r.index} (${r.sqft} sq ft)`,
+          qty: 1,
+          price: Number(r.price.toFixed(2)),
+          description: "$45 min up to 18 sq ft, $1.50/sq ft thereafter"
+        }))
+      ];
+
+      const [timeFrom, timeTo] = (document.getElementById("bk-window").value || "9:00 am|11:30 am").split("|");
+      const bookingPayload = {
+        status: "new",
+        imported: false,
+        source: "steam-king.com",
+        firstName: document.getElementById("bk-first").value.trim(),
+        lastName: document.getElementById("bk-last").value.trim(),
+        mobilePhone: document.getElementById("bk-phone").value.trim(),
+        email: document.getElementById("bk-email").value.trim(),
+        street: document.getElementById("bk-street").value.trim(),
+        city: document.getElementById("bk-city").value.trim(),
+        state: document.getElementById("bk-state").value.trim().toUpperCase() || "MD",
+        zip: document.getElementById("bk-zip").value.trim(),
+        dateFrom: document.getElementById("bk-date").value,
+        timeFrom,
+        timeTo,
+        notes: document.getElementById("bk-notes").value.trim(),
+        services: combinedServices,
+        estimatedTotal: combinedServices.reduce((sum, s) => sum + s.qty * s.price, 0),
+        createdAt: serverTimestamp()
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Sending to Steam King Dispatch...</span>`;
+
+      try {
+        if (!db) throw new Error("Firebase config not yet added.");
+        await addDoc(collection(db, "artifacts", "steam-king-crm", "public", "data", "online_bookings"), bookingPayload);
+
+        feedback.className = "rounded-2xl p-4 text-xs bg-emerald-500/20 border border-emerald-400 text-emerald-200";
+        feedback.innerHTML = `<strong>Appointment Request Received!</strong> Thank you, ${bookingPayload.firstName}. Your booking for <strong>${bookingPayload.dateFrom} (${timeFrom} – ${timeTo})</strong> has been sent straight to our Steam King schedule. We will text ${bookingPayload.mobilePhone} shortly to confirm.`;
+        feedback.classList.remove("hidden");
+        document.getElementById("sk-booking-form").reset();
+        QUOTE_CATALOG.forEach(i => { i.qty = 0; });
+        siteRugSqfts = [0];
+        const rugToggle = document.getElementById("rug-master-toggle");
+        if (rugToggle) rugToggle.checked = false;
+        const rugPanel = document.getElementById("site-rug-panel");
+        if (rugPanel) rugPanel.classList.add("hidden");
+        renderQuoteCatalog();
+        renderSiteRugs();
+        updateQuoteSummary();
+      } catch (err) {
+        feedback.className = "rounded-2xl p-4 text-xs bg-amber-500/20 border border-amber-400 text-amber-200";
+        feedback.innerHTML = `Could not submit automatically (${err.message}). Please call or text us directly at <a href="tel:4107560888" class="underline font-bold">(410) 756-0888</a> and we'll lock in your spot right away!`;
+        feedback.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i><span>Confirm Appointment Request</span>`;
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const dateInput = document.getElementById("bk-date");
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().slice(0, 10);
+        dateInput.value = tomorrow;
+      }
+      renderQuoteCatalog();
+      renderSiteRugs();
       updateQuoteSummary();
     };
 
