@@ -88,6 +88,11 @@
       max-width: 100%;
       overflow-x: hidden;
     }
+    input, select, textarea {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
     .leaflet-popup-content-wrapper {
       border-radius: 14px;
     }
@@ -274,9 +279,10 @@
         </p>
       </div>
 
-      <form id="sk-booking-form" onsubmit="submitDirectBooking(event)" class="grid lg:grid-cols-12 gap-8 items-start">
+      <form id="sk-booking-form" onsubmit="submitDirectBooking(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start w-full">
         <!-- LEFT 7 COLUMNS: SERVICE SELECTOR + DATE/TIME + CUSTOMER INFO -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="min-w-0 w-full lg:col-span-7 space-y-6">
+
 
           <!-- Step 1: Select Services -->
           <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7">
@@ -362,30 +368,30 @@
               <input id="bk-street" type="text" required autocomplete="street-address" placeholder="1510 Falstone Ln" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
             </div>
 
-            <div class="grid grid-cols-6 gap-3">
-              <div class="col-span-3">
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+              <div class="col-span-2 sm:col-span-3 min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">City *</label>
-                <input id="bk-city" type="text" required autocomplete="address-level2" placeholder="Halethorpe" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+                <input id="bk-city" type="text" required autocomplete="address-level2" placeholder="Halethorpe" class="w-full min-w-0 bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
               </div>
-              <div class="col-span-1">
+              <div class="col-span-1 sm:col-span-1 min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">State</label>
-                <input id="bk-state" type="text" value="MD" maxlength="2" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-3 text-sm text-center font-semibold text-slate-900 focus:border-skNavy outline-none" />
+                <input id="bk-state" type="text" value="MD" maxlength="2" class="w-full min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-3 text-sm text-center font-semibold text-slate-900 focus:border-skNavy outline-none" />
               </div>
-              <div class="col-span-2">
+              <div class="col-span-1 sm:col-span-2 min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Zip Code *</label>
-                <input id="bk-zip" type="text" required autocomplete="postal-code" placeholder="21227" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+                <input id="bk-zip" type="text" required autocomplete="postal-code" placeholder="21227" class="w-full min-w-0 bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Stain, Pet Odor, or Access Notes</label>
-              <textarea id="bk-notes" rows="2" placeholder="Tell us about stairs, high-traffic spots, pets, or gate codes..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-skNavy outline-none"></textarea>
+              <textarea id="bk-notes" rows="2" placeholder="Tell us about stairs, high-traffic spots, pets, or gate codes..." class="w-full min-w-0 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-skNavy outline-none"></textarea>
             </div>
           </div>
         </div>
 
         <!-- RIGHT 5 COLUMNS: LIVE ESTIMATE SUMMARY CARD -->
-        <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="min-w-0 w-full lg:col-span-5 lg:sticky lg:top-24">
           <div class="bg-skNavy text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-800 space-y-5">
             <div class="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
@@ -673,12 +679,12 @@
       const items = QUOTE_CATALOG.filter(i => activeQuoteCategory === "all" || i.category === activeQuoteCategory);
 
       container.innerHTML = items.map(item => `
-        <div class="bg-white rounded-2xl p-3.5 border ${item.qty > 0 ? 'border-skGold ring-1 ring-skGold/40' : 'border-slate-200'} flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="font-bold text-sm text-slate-900">${item.name}</div>
-            <div class="text-xs text-slate-500 truncate">${item.desc}</div>
+        <div class="bg-white rounded-2xl p-3.5 border ${item.qty > 0 ? 'border-skGold ring-1 ring-skGold/40' : 'border-slate-200'} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 min-w-0">
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-sm text-slate-900 break-words">${item.name}</div>
+            <div class="text-xs text-slate-500">${item.desc}</div>
           </div>
-          <div class="flex items-center gap-3 shrink-0">
+          <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
             <span class="font-extrabold text-sm text-skNavy">$${item.price.toFixed(0)}</span>
             <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
               <button type="button" onclick="adjustQuoteQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-800 font-bold text-sm shadow-sm hover:bg-slate-200">−</button>
