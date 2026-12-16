@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Top-rated carpet cleaner in Halethorpe, MD (21227). Steam King offers eco-friendly truck-mount carpet steam cleaning, upholstery, tile & grout, stain & pet odor removal across 5 Maryland counties. Call (410) 756-0888!" />
+  <title>Carpet Cleaner Halethorpe MD | Steam King Carpet &amp; Surface Cleaning</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            skGold: '#F5B82E',
+            skGoldHover: '#E0A319',
+            skNavy: '#0B1120',
+            skSlate: '#131C31',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Local Business & Service Area Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CarpetCleaningService",
+    "name": "Steam King",
+    "telephone": "+1-410-756-0888",
+    "email": "mdodorremoval@gmail.com",
+    "url": "https://steam-king.com",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Halethorpe",
+      "addressRegion": "MD",
+      "postalCode": "21227",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.2432,
+      "longitude": -76.6972
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Halethorpe" },
+      { "@type": "City", "name": "Baltimore" },
+      { "@type": "City", "name": "Catonsville" },
+      { "@type": "AdministrativeArea", "name": "Baltimore County" },
+      { "@type": "AdministrativeArea", "name": "Anne Arundel County" },
+      { "@type": "AdministrativeArea", "name": "Howard County" },
+      { "@type": "AdministrativeArea", "name": "Montgomery County" },
+      { "@type": "AdministrativeArea", "name": "Prince George's County" }
+    ],
+    "serviceType": [
+      "Carpet Cleaning",
+      "Upholstery Cleaning",
+      "Tile and Grout Cleaning",
+      "Area Rug Cleaning",
+      "Pressure Washing",
+      "Pet Odor Removal"
+    ]
+  }
+  </script>
+
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .gold-glow {
+      box-shadow: 0 10px 30px -5px rgba(245, 184, 46, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-skNavy text-slate-200 text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex items-center gap-1.5 text-skGold font-semibold">
+          <i class="fa-solid fa-medal"></i> Disabled Veteran-Owned &amp; Family Operated
+        </span>
+        <span class="hidden sm:inline text-slate-500">•</span>
+        <span class="hidden sm:inline">Serving 5 Central Maryland Counties</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-bolt mr-1"></i>2–4 Hour Fast Dry Time</span>
+        <a href="tel:4107560888" class="font-bold text-white hover:text-skGold transition">
+          <i class="fa-solid fa-phone mr-1 text-skGold"></i>(410) 756-0888
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <!-- Replace icon badge with <img src="YOUR_LOGO_URL" ...> once uploaded -->
+        <div class="w-11 h-11 rounded-2xl bg-skNavy text-skGold flex items-center justify-center shadow-md">
+          <i class="fa-solid fa-crown text-xl"></i>
+        </div>
+        <div>
+          <span class="font-display text-2xl font-extrabold tracking-tight text-skNavy">STEAM <span class="text-skGold">KING</span></span>
+          <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-500 -mt-1">Halethorpe &amp; Central MD</span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+        <a href="#quick-quote" class="hover:text-skGold transition">Instant Quote</a>
+        <a href="#services" class="hover:text-skGold transition">Services &amp; Pricing</a>
+        <a href="#why-us" class="hover:text-skGold transition">Why Steam King</a>
+        <a href="#areas" class="hover:text-skGold transition">Service Areas</a>
+        <a href="#reviews" class="hover:text-skGold transition">Reviews</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="tel:4107560888" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-800 hover:border-skNavy font-semibold text-xs sm:text-sm transition">
+          <i class="fa-solid fa-phone text-skGold"></i>
+          <span class="hidden sm:inline">(410) 756-0888</span>
+        </a>
+        <a href="#quick-quote" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-skGold hover:bg-skGoldHover text-skNavy font-extrabold text-xs sm:text-sm shadow-sm transition">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Book Online</span>
+        </a>
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden p-2 text-slate-800 text-xl" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3 text-sm font-semibold text-slate-800">
+      <a href="#quick-quote" onclick="this.parentElement.classList.add('hidden')" class="block py-1 text-amber-600">Instant Quote &amp; Booking</a>
+      <a href="#services" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Services &amp; Pricing</a>
+      <a href="#why-us" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Why Steam King</a>
+      <a href="#areas" onclick="this.parentElement.classList.add('hidden')" class="block py-1">5 Maryland Counties</a>
+      <a href="#reviews" onclick="this.parentElement.classList.add('hidden')" class="block py-1">Customer Reviews</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION WITH EMBEDDED QUICK-START CARD -->
+  <header class="bg-gradient-to-br from-skNavy via-skSlate to-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-skGold text-xs font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-shield-halved"></i> Fully Insured • Certified Technicians • 140°–212° Truck-Mount Steam
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+          Deep Truck-Mount Steam Cleaning Across <span class="text-skGold">Central Maryland</span>
+        </h1>
+
+        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+          Based in <strong>Halethorpe, MD (21227)</strong>, we lift deep-set dirt, stubborn stains, and pet odors from carpets, upholstery, tile &amp; grout, and exterior surfaces—with low-moisture extraction that dries in <strong>2 to 4 hours</strong>.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a href="#quick-quote" class="bg-skGold hover:bg-skGoldHover text-skNavy font-extrabold px-7 py-4 rounded-2xl text-base inline-flex items-center gap-2.5 gold-glow transition">
+            <i class="fa-solid fa-bolt"></i> Build Instant Quote &amp; Book
+          </a>
+          <a href="tel:4107560888" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-7 py-4 rounded-2xl text-base inline-flex items-center gap-2.5 transition">
+            <i class="fa-solid fa-phone text-skGold"></i> Call (410) 756-0888
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 text-xs">
+          <div class="flex items-center gap-2 text-slate-300">
+            <i class="fa-solid fa-truck-fast text-skGold text-base"></i>
+            <span>Truck-Mounted Power</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-300">
+            <i class="fa-solid fa-paw text-skGold text-base"></i>
+            <span>Pet- &amp; Family-Safe</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-300">
+            <i class="fa-solid fa-clock text-skGold text-base"></i>
+            <span>30-Min Arrival Window</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-300">
+            <i class="fa-solid fa-star text-skGold text-base"></i>
+            <span>5-Star Local Rated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Popular Package Snapshot Card (Or swap in your hero video once uploaded) -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-skGold">Transparent Upfront Rates</span>
+              <h2 class="font-display text-xl font-bold text-white mt-0.5">Popular Steam King Packages</h2>
+            </div>
+            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full">No Hidden Fees</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5">
+              <div>
+                <div class="font-bold text-white">2 Rooms Carpet Steam Clean</div>
+                <div class="text-xs text-slate-400">Deep hot-water extraction + deodorizer</div>
+              </div>
+              <span class="text-lg font-extrabold text-skGold">$149</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-skGold/40">
+              <div>
+                <div class="font-bold text-white">3 Rooms Carpet Steam Clean <span class="text-[10px] bg-skGold text-skNavy px-2 py-0.5 rounded-full ml-1 uppercase">Most Popular</span></div>
+                <div class="text-xs text-slate-400">Includes pre-treatment &amp; fast-dry extraction</div>
+              </div>
+              <span class="text-lg font-extrabold text-skGold">$189</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5">
+              <div>
+                <div class="font-bold text-white">4 Rooms Carpet Steam Clean</div>
+                <div class="text-xs text-slate-400">Whole-floor deep steam sanitization</div>
+              </div>
+              <span class="text-lg font-extrabold text-skGold">$219</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5">
+              <div>
+                <div class="font-bold text-white">Sofa / Sectional Upholstery</div>
+                <div class="text-xs text-slate-400">Fabric-safe hot-water extraction</div>
+              </div>
+              <span class="text-lg font-extrabold text-skGold">$89 – $149</span>
+            </div>
+          </div>
+
+          <a href="#quick-quote" class="block w-full text-center bg-white text-skNavy hover:bg-skGold font-extrabold py-3.5 rounded-2xl text-sm transition">
+            Customize Your Quote &amp; Pick a Date →
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE INSTANT QUICK QUOTE & DIRECT-TO-CRM APPOINTMENT BOOKING -->
+  <section id="quick-quote" class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-600 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-full">
+          <i class="fa-solid fa-bolt"></i> Instant Quote &amp; Online Scheduler
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-skNavy mt-3">
+          Build Your Quote &amp; Lock In Your Appointment
+        </h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg">
+          Select the rooms or services you need below to see your live total, choose your preferred date and time window, and send your booking directly to our dispatch calendar.
+        </p>
+      </div>
+
+      <form id="sk-booking-form" onsubmit="submitDirectBooking(event)" class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT 7 COLUMNS: SERVICE SELECTOR + DATE/TIME + CUSTOMER INFO -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Step 1: Select Services -->
+          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display text-lg font-extrabold text-skNavy flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-skNavy text-skGold text-xs font-extrabold inline-flex items-center justify-center">1</span>
+                Choose Your Services
+              </h3>
+              <span class="text-xs font-semibold text-slate-500">Tap + / − to adjust</span>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-1.5 mb-4" id="quote-cat-tabs">
+              <button type="button" onclick="filterQuoteCatalog('all', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-skNavy text-white">All Services</button>
+              <button type="button" onclick="filterQuoteCatalog('Carpet Cleaning', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Carpet</button>
+              <button type="button" onclick="filterQuoteCatalog('Upholstery Cleaning', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Upholstery</button>
+              <button type="button" onclick="filterQuoteCatalog('Tile & Grout', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Tile &amp; Grout</button>
+              <button type="button" onclick="filterQuoteCatalog('Rug & Exterior', this)" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Rugs &amp; Exterior</button>
+            </div>
+
+            <div id="quote-service-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Step 2: Date & Arrival Window -->
+          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7 space-y-4">
+            <h3 class="font-display text-lg font-extrabold text-skNavy flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-skNavy text-skGold text-xs font-extrabold inline-flex items-center justify-center">2</span>
+              Preferred Date &amp; Arrival Window
+            </h3>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Date *</label>
+                <input id="bk-date" type="date" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Time Window *</label>
+                <select id="bk-window" required class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-900 focus:border-skNavy outline-none">
+                  <option value="9:00 am|11:30 am">Morning (9:00 am – 11:30 am)</option>
+                  <option value="11:30 am|2:00 pm">Midday (11:30 am – 2:00 pm)</option>
+                  <option value="2:00 pm|4:30 pm">Afternoon (2:00 pm – 4:30 pm)</option>
+                  <option value="4:30 pm|7:00 pm">Late Afternoon (4:30 pm – 7:00 pm)</option>
+                </select>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500">
+              <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>
+              We ask that you allow a <strong>30-minute arrival window</strong> so our truck-mount crew can complete prior stops thoroughly.
+            </p>
+          </div>
+
+          <!-- Step 3: Contact & Service Address -->
+          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7 space-y-4">
+            <h3 class="font-display text-lg font-extrabold text-skNavy flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-skNavy text-skGold text-xs font-extrabold inline-flex items-center justify-center">3</span>
+              Your Contact &amp; Maryland Service Address
+            </h3>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">First Name *</label>
+                <input id="bk-first" type="text" required placeholder="Jane" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Last Name *</label>
+                <input id="bk-last" type="text" required placeholder="Doe" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mobile Phone (for SMS updates) *</label>
+                <input id="bk-phone" type="tel" required placeholder="(410) 555-0199" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+                <input id="bk-email" type="email" placeholder="you@example.com" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Street Address *</label>
+              <input id="bk-street" type="text" required autocomplete="street-address" placeholder="1510 Falstone Ln" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+            </div>
+
+            <div class="grid grid-cols-6 gap-3">
+              <div class="col-span-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">City *</label>
+                <input id="bk-city" type="text" required autocomplete="address-level2" placeholder="Halethorpe" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+              <div class="col-span-1">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">State</label>
+                <input id="bk-state" type="text" value="MD" maxlength="2" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-3 text-sm text-center font-semibold text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Zip Code *</label>
+                <input id="bk-zip" type="text" required autocomplete="postal-code" placeholder="21227" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:border-skNavy outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Stain, Pet Odor, or Access Notes</label>
+              <textarea id="bk-notes" rows="2" placeholder="Tell us about stairs, high-traffic spots, pets, or gate codes..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-skNavy outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 5 COLUMNS: LIVE ESTIMATE SUMMARY CARD -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-skNavy text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-800 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-skGold">Live Estimate</span>
+                <h3 class="font-display text-xl font-bold mt-0.5">Your Cleaning Summary</h3>
+              </div>
+              <i class="fa-solid fa-receipt text-2xl text-skGold"></i>
+            </div>
+
+            <div id="quote-summary-items" class="space-y-2.5 text-sm min-h-[90px]">
+              <p class="text-slate-400 text-xs">Select one or more services on the left to calculate your instant price.</p>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Truck-Mount Pre-Treatment &amp; Extraction</span>
+                <span class="text-emerald-400 font-semibold">Included</span>
+              </div>
+              <div class="flex items-center justify-between text-xl font-extrabold pt-2">
+                <span>Estimated Total</span>
+                <span id="quote-total-display" class="text-skGold">$0.00</span>
+              </div>
+            </div>
+
+            <button id="bk-submit-btn" type="submit" class="w-full bg-skGold hover:bg-skGoldHover text-skNavy font-extrabold py-4 rounded-2xl text-base flex items-center justify-center gap-2 gold-glow transition">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Confirm Appointment Request</span>
+            </button>
+
+            <div id="bk-feedback" class="hidden rounded-2xl p-4 text-xs leading-relaxed"></div>
+
+            <div class="text-[11px] text-slate-400 space-y-1.5 pt-1">
+              <div><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>No payment required today — pay upon job completion</div>
+              <div><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Cash, Zelle, Venmo, PayPal &amp; Credit Cards accepted</div>
+              <div><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Need immediate help? Call <a href="tel:4107560888" class="text-white underline font-semibold">(410) 756-0888</a></div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section id="services" class="py-16 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Our Services</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-skNavy mt-2">King-Level Cleaning for Every Surface</h2>
+        <p class="text-slate-600 mt-3">Commercial-grade truck-mounted hot water extraction for homes, townhomes, and businesses across Maryland.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-rug"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-skNavy">Carpet Steam Cleaning</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">140°–212° truck-mount extraction lifts embedded allergens, traffic lane soil, and pet odors with 2–4 hour dry times.</p>
+          <a href="#quick-quote" class="inline-block mt-5 text-xs font-extrabold uppercase tracking-wider text-amber-600 hover:text-skNavy">Starting at $149 →</a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-couch"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-skNavy">Upholstery &amp; Mattresses</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Gentle, fabric-safe steam extraction for sofas, sectionals, loveseats, recliners, dining chairs, and mattresses.</p>
+          <a href="#quick-quote" class="inline-block mt-5 text-xs font-extrabold uppercase tracking-wider text-amber-600 hover:text-skNavy">Starting at $39 →</a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-border-all"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-skNavy">Tile &amp; Grout Restoration</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">High-pressure rotary steam extraction blasts away grease and discoloration from kitchen, bath, and entryway tile.</p>
+          <a href="#quick-quote" class="inline-block mt-5 text-xs font-extrabold uppercase tracking-wider text-amber-600 hover:text-skNavy">$0.85 / sq. ft. →</a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-water"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-skNavy">Area Rugs &amp; Exterior Wash</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">pH-balanced area rug washing plus hot-water pressure washing for siding, driveways, patios, and decks.</p>
+          <a href="#quick-quote" class="inline-block mt-5 text-xs font-extrabold uppercase tracking-wider text-amber-600 hover:text-skNavy">Starting at $95 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY STEAM KING -->
+  <section id="why-us" class="py-16 lg:py-24 bg-skNavy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-skGold">Why Maryland Homeowners Choose Us</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight">
+          Built on Military Discipline &amp; Family Integrity
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Unlike portable rental machines that leave carpets soaked for days, our truck-mounted system generates true high-heat steam and vacuum recovery right from our van.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl font-display font-extrabold text-skGold mb-2">01 • 140°–212° Heat</div>
+          <h3 class="font-bold text-lg">True Truck-Mount Extraction</h3>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Sanitizes fibers and breaks down stubborn oils, spills, and pet spots on contact.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl font-display font-extrabold text-skGold mb-2">02 • 2–4 Hour Dry</div>
+          <h3 class="font-bold text-lg">Low-Moisture Recovery</h3>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">High-airflow vacuum extraction leaves floors clean and walk-ready the same afternoon.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl font-display font-extrabold text-skGold mb-2">03 • Veteran Owned</div>
+          <h3 class="font-bold text-lg">Disabled Veteran &amp; Family Run</h3>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Punctual arrivals, clear communication, and respect for your home from start to finish.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl font-display font-extrabold text-skGold mb-2">04 • Fully Insured</div>
+          <h3 class="font-bold text-lg">Certified &amp; Satisfaction Backed</h3>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Licensed, insured technicians trained on delicate upholstery, wool rugs, and natural stone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 MARYLAND COUNTIES & INTERACTIVE MAP -->
+  <section id="areas" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">40-Mile Service Radius From Halethorpe, MD</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-skNavy mt-2">Serving 5 Central Maryland Counties</h2>
+        <p class="text-slate-600 mt-3">Same-day and next-day appointments available across Baltimore, Anne Arundel, Howard, Montgomery, and Prince George's counties.</p>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-lg mb-8">
+        <div id="service-map" class="w-full h-[380px]"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-amber-600">Baltimore County</div>
+          <div class="font-bold text-slate-900 mt-1">Halethorpe • Catonsville • Towson • Arbutus</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-amber-600">Anne Arundel County</div>
+          <div class="font-bold text-slate-900 mt-1">Annapolis • Glen Burnie • Crofton • Odenton</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-amber-600">Howard County</div>
+          <div class="font-bold text-slate-900 mt-1">Columbia • Ellicott City • Elkridge • Laurel</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-amber-600">Montgomery County</div>
+          <div class="font-bold text-slate-900 mt-1">Silver Spring • Rockville • Bethesda • Gaithersburg</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-amber-600">Prince George's County</div>
+          <div class="font-bold text-slate-900 mt-1">Bowie • Hyattsville • Largo • Upper Marlboro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS -->
+  <section id="reviews" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Verified Local Feedback</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-skNavy mt-2">What Maryland Homeowners Say</h2>
+        </div>
+        <a href="https://g.page/r/Cav1OVxpOAsKEAE/review" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white border border-slate-300 hover:border-skNavy px-4 py-2.5 rounded-xl text-xs font-bold text-slate-800 transition">
+          <i class="fa-brands fa-google text-blue-600"></i> Leave or Read Google Reviews
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-skGold text-base mb-3">★★★★★</div>
+            <p class="text-sm text-slate-700 leading-relaxed">"My carpets look brand new after years of pet wear. Fast drying and the Steam King team was incredibly professional!"</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-900">Sarah M. • Catonsville, MD</div>
+        </div>
+
+        <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-skGold text-base mb-3">★★★★★</div>
+            <p class="text-sm text-slate-700 leading-relaxed">"Steam King cleaned our entire house in Halethorpe. The truck-mount system removed stains other companies couldn't touch."</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-900">Mike R. • Halethorpe, MD</div>
+        </div>
+
+        <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-skGold text-base mb-3">★★★★★</div>
+            <p class="text-sm text-slate-700 leading-relaxed">"Tile and grout in our kitchen finally looks new. Veteran-owned, transparent pricing, and fully insured!"</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-900">Jennifer T. • Halethorpe, MD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-skNavy text-slate-300 py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 space-y-3">
+        <div class="font-display text-2xl font-extrabold text-white">STEAM <span class="text-skGold">KING</span></div>
+        <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+          Disabled veteran-owned &amp; family-operated carpet, upholstery, tile &amp; grout, and pressure washing company based in <strong>Halethorpe, MD (21227)</strong>.
+        </p>
+        <p class="text-xs text-slate-500 pt-2">© 2026 Steam King • Fully Insured • Certified Technicians</p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-sm">
+        <div class="font-bold text-white mb-2">Quick Links</div>
+        <div><a href="#quick-quote" class="hover:text-skGold">Instant Quote &amp; Booking</a></div>
+        <div><a href="#services" class="hover:text-skGold">Services &amp; Pricing</a></div>
+        <div><a href="#areas" class="hover:text-skGold">5 Maryland Counties</a></div>
+        <div><a href="#reviews" class="hover:text-skGold">Customer Reviews</a></div>
+      </div>
+
+      <div class="md:col-span-4 space-y-2.5 text-sm">
+        <div class="font-bold text-white mb-2">Contact &amp; Social</div>
+        <div><a href="tel:4107560888" class="text-lg font-extrabold text-skGold hover:underline"><i class="fa-solid fa-phone mr-2"></i>(410) 756-0888</a></div>
+        <div class="text-xs text-slate-400">Halethorpe, MD 21227 • mdodorremoval@gmail.com</div>
+        <div class="flex items-center gap-4 pt-2 text-base">
+          <a href="https://www.facebook.com/share/1Ea13DCAig/" target="_blank" rel="noopener" class="hover:text-skGold" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/steamkingmd?igsh=MWlubWc0a3lybTR2Zw==/" target="_blank" rel="noopener" class="hover:text-skGold" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://nextdoor.com/page/steam-king-a58gzp" target="_blank" rel="noopener" class="hover:text-skGold" aria-label="Nextdoor"><i class="fa-solid fa-house-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // PASTE YOUR steam-king-crm FIREBASE CONFIG HERE:
+    const STEAM_KING_FIREBASE_CONFIG = {
+      apiKey: "PASTE_YOUR_STEAM_KING_CRM_API_KEY",
+      authDomain: "steam-king-crm.firebaseapp.com",
+      projectId: "steam-king-crm",
+      storageBucket: "steam-king-crm.firebasestorage.app",
+      messagingSenderId: "PASTE_SENDER_ID",
+      appId: "PASTE_APP_ID"
+    };
+
+    let db = null;
+    try {
+      if (STEAM_KING_FIREBASE_CONFIG.apiKey && !STEAM_KING_FIREBASE_CONFIG.apiKey.startsWith("PASTE_")) {
+        const app = initializeApp(STEAM_KING_FIREBASE_CONFIG);
+        db = getFirestore(app);
+      }
+    } catch (e) {
+      console.warn("Firebase init notice:", e);
+    }
+
+    const QUOTE_CATALOG = [
+      { id: "pb_1", name: "Carpet cleaning - 2 rooms", category: "Carpet Cleaning", price: 149.00, desc: "Deep hot-water extraction for 2 rooms", qty: 0 },
+      { id: "pb_3", name: "Carpet cleaning - 3 rooms", category: "Carpet Cleaning", price: 189.00, desc: "Most popular package — 3 rooms steam cleaned", qty: 0 },
+      { id: "pb_4", name: "Carpet cleaning - 4 rooms", category: "Carpet Cleaning", price: 219.00, desc: "Full-level 4-room carpet steam extraction", qty: 0 },
+      { id: "pb_5", name: "Carpet cleaning - 2 Units - 4 rooms each", category: "Carpet Cleaning", price: 460.00, desc: "Multi-unit / large home package (8 rooms total)", qty: 0 },
+      { id: "pb_6", name: "Furniture cleaning - sofa", category: "Upholstery Cleaning", price: 89.00, desc: "Standard 3-cushion sofa deep clean", qty: 0 },
+      { id: "pb_11", name: "Upholstery cleaning - sectional", category: "Upholstery Cleaning", price: 149.00, desc: "L-shape or U-shape sectional steam clean", qty: 0 },
+      { id: "pb_12", name: "Upholstery cleaning - loveseat / mattress", category: "Upholstery Cleaning", price: 69.00, desc: "Sanitizing hot-water extraction", qty: 0 },
+      { id: "pb_7", name: "Furniture cleaning - chairs", category: "Upholstery Cleaning", price: 39.00, desc: "Recliner, accent chair, or dining chair", qty: 0 },
+      { id: "pb_8", name: "Tile & Grout Deep Clean (per 100 sq ft)", category: "Tile & Grout", price: 85.00, desc: "High-pressure rotary steam & grout restoration ($0.85/sq ft)", qty: 0 },
+      { id: "pb_9", name: "Area Rug Cleaning (8x10)", category: "Rug & Exterior", price: 95.00, desc: "Gentle pH-balanced area rug wash", qty: 0 },
+      { id: "pb_10", name: "Window & Exterior Wash", category: "Rug & Exterior", price: 175.00, desc: "Exterior pressure wash & glass cleaning", qty: 0 }
+    ];
+
+    let activeQuoteCategory = "all";
+
+    function renderQuoteCatalog() {
+      const container = document.getElementById("quote-service-list");
+      if (!container) return;
+      const items = QUOTE_CATALOG.filter(i => activeQuoteCategory === "all" || i.category === activeQuoteCategory);
+
+      container.innerHTML = items.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border ${item.qty > 0 ? 'border-skGold ring-1 ring-skGold/40' : 'border-slate-200'} flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-slate-900">${item.name}</div>
+            <div class="text-xs text-slate-500 truncate">${item.desc}</div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-extrabold text-sm text-skNavy">$${item.price.toFixed(0)}</span>
+            <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
+              <button type="button" onclick="adjustQuoteQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-800 font-bold text-sm shadow-sm hover:bg-slate-200">−</button>
+              <span class="w-6 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+              <button type="button" onclick="adjustQuoteQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-skNavy text-skGold font-bold text-sm shadow-sm hover:opacity-90">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateQuoteSummary() {
+      const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const summaryBox = document.getElementById("quote-summary-items");
+      const totalEl = document.getElementById("quote-total-display");
+
+      if (!selected.length) {
+        summaryBox.innerHTML = `<p class="text-slate-400 text-xs">Select one or more services on the left to calculate your instant price.</p>`;
+        totalEl.textContent = "$0.00";
+        return;
+      }
+
+      let total = 0;
+      summaryBox.innerHTML = selected.map(item => {
+        const lineTotal = item.qty * item.price;
+        total += lineTotal;
+        return `
+          <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/10">
+            <span class="text-slate-200">${item.qty} × ${item.name}</span>
+            <span class="font-bold text-white">$${lineTotal.toFixed(2)}</span>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    window.adjustQuoteQty = function(id, delta) {
+      const item = QUOTE_CATALOG.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, item.qty + delta);
+      renderQuoteCatalog();
+      updateQuoteSummary();
+    };
+
+    window.filterQuoteCatalog = function(cat, btn) {
+      activeQuoteCategory = cat;
+      document.querySelectorAll(".qcat-btn").forEach(b => {
+        b.className = "qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700";
+      });
+      btn.className = "qcat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-skNavy text-white";
+      renderQuoteCatalog();
+    };
+
+    window.submitDirectBooking = async function(e) {
+      e.preventDefault();
+      const selected = QUOTE_CATALOG.filter(i => i.qty > 0);
+      const feedback = document.getElementById("bk-feedback");
+      const btn = document.getElementById("bk-submit-btn");
+
+      if (!selected.length) {
+        feedback.className = "rounded-2xl p-4 text-xs bg-red-500/20 border border-red-400 text-red-200";
+        feedback.textContent = "Please select at least one cleaning service before confirming your appointment.";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      const [timeFrom, timeTo] = (document.getElementById("bk-window").value || "9:00 am|11:30 am").split("|");
+      const bookingPayload = {
+        status: "new",
+        imported: false,
+        source: "steam-king.com",
+        firstName: document.getElementById("bk-first").value.trim(),
+        lastName: document.getElementById("bk-last").value.trim(),
+        mobilePhone: document.getElementById("bk-phone").value.trim(),
+        email: document.getElementById("bk-email").value.trim(),
+        street: document.getElementById("bk-street").value.trim(),
+        city: document.getElementById("bk-city").value.trim(),
+        state: document.getElementById("bk-state").value.trim().toUpperCase() || "MD",
+        zip: document.getElementById("bk-zip").value.trim(),
+        dateFrom: document.getElementById("bk-date").value,
+        timeFrom,
+        timeTo,
+        notes: document.getElementById("bk-notes").value.trim(),
+        services: selected.map(s => ({
+          name: s.name,
+          qty: s.qty,
+          price: s.price,
+          description: s.desc
+        })),
+        estimatedTotal: selected.reduce((sum, s) => sum + s.qty * s.price, 0),
+        createdAt: serverTimestamp()
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Sending to Steam King Dispatch...</span>`;
+
+      try {
+        if (!db) throw new Error("Firebase config not yet added.");
+        await addDoc(collection(db, "artifacts", "steam-king-crm", "public", "data", "online_bookings"), bookingPayload);
+
+        feedback.className = "rounded-2xl p-4 text-xs bg-emerald-500/20 border border-emerald-400 text-emerald-200";
+        feedback.innerHTML = `<strong>Appointment Request Received!</strong> Thank you, ${bookingPayload.firstName}. Your booking for <strong>${bookingPayload.dateFrom} (${timeFrom} – ${timeTo})</strong> has been sent straight to our Steam King schedule. We will text ${bookingPayload.mobilePhone} shortly to confirm.`;
+        feedback.classList.remove("hidden");
+        document.getElementById("sk-booking-form").reset();
+        QUOTE_CATALOG.forEach(i => { i.qty = 0; });
+        renderQuoteCatalog();
+        updateQuoteSummary();
+      } catch (err) {
+        feedback.className = "rounded-2xl p-4 text-xs bg-amber-500/20 border border-amber-400 text-amber-200";
+        feedback.innerHTML = `Could not submit automatically (${err.message}). Please call or text us directly at <a href="tel:4107560888" class="underline font-bold">(410) 756-0888</a> and we'll lock in your spot right away!`;
+        feedback.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-calendar-check"></i><span>Confirm Appointment Request</span>`;
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const dateInput = document.getElementById("bk-date");
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().slice(0, 10);
+        dateInput.value = tomorrow;
+      }
+      renderQuoteCatalog();
+
+      const mapEl = document.getElementById("service-map");
+      if (mapEl && window.L) {
+        const map = L.map("service-map", { scrollWheelZoom: false }).setView([39.2432, -76.6972], 9);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+        [
+          { lat: 39.2432, lng: -76.6972, name: "Baltimore County", sub: "Halethorpe, Catonsville, Towson" },
+          { lat: 38.9784, lng: -76.4922, name: "Anne Arundel County", sub: "Annapolis, Glen Burnie, Crofton" },
+          { lat: 39.2673, lng: -76.7983, name: "Howard County", sub: "Columbia, Ellicott City" },
+          { lat: 39.0830, lng: -77.1525, name: "Montgomery County", sub: "Silver Spring, Rockville, Bethesda" },
+          { lat: 38.8975, lng: -76.8300, name: "Prince George's County", sub: "Bowie, Hyattsville, Upper Marlboro" }
+        ].forEach(c => {
+          L.marker([c.lat, c.lng]).addTo(map).bindPopup(`<strong>${c.name}</strong><br><span style="font-size:12px;">${c.sub}</span>`);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
