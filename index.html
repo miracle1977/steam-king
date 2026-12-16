@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -84,12 +84,19 @@
     .gold-glow {
       box-shadow: 0 10px 30px -5px rgba(245, 184, 46, 0.35);
     }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     .leaflet-popup-content-wrapper {
       border-radius: 14px;
     }
+
+
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden max-w-full">
+
 
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-skNavy text-slate-200 text-xs py-2.5 px-4 border-b border-white/10">
