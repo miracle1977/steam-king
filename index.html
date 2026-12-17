@@ -1027,6 +1027,36 @@
         if (!db) throw new Error("Firebase config not yet added.");
         await addDoc(collection(db, "artifacts", "steam-king-crm", "public", "data", "online_bookings"), bookingPayload);
 
+        // Send instant email notification to mdodorremoval@gmail.com (free via FormSubmit)
+        try {
+          const serviceSummary = bookingPayload.services
+            .map(s => `${s.qty}x ${s.name} ($${(s.qty * s.price).toFixed(2)})`)
+            .join("\n");
+
+          await fetch("https://formsubmit.co/ajax/mdodorremoval@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `New Steam King Job: ${bookingPayload.firstName} ${bookingPayload.lastName} ($${bookingPayload.estimatedTotal.toFixed(2)})`,
+              _template: "table",
+              Customer: `${bookingPayload.firstName} ${bookingPayload.lastName}`,
+              Phone: bookingPayload.mobilePhone,
+              Email: bookingPayload.email || "Not provided",
+              Address: `${bookingPayload.street}, ${bookingPayload.city}, ${bookingPayload.state} ${bookingPayload.zip}`,
+              Date: bookingPayload.dateFrom,
+              Window: `${bookingPayload.timeFrom} – ${bookingPayload.timeTo}`,
+              Services: serviceSummary,
+              Estimated_Total: `$${bookingPayload.estimatedTotal.toFixed(2)}`,
+              Notes: bookingPayload.notes || "None"
+            })
+          });
+        } catch (emailErr) {
+          console.warn("Email notification skipped:", emailErr);
+        }
+
         feedback.className = "rounded-2xl p-4 text-xs bg-emerald-500/20 border border-emerald-400 text-emerald-200";
         feedback.innerHTML = `<strong>Appointment Request Received!</strong> Thank you, ${bookingPayload.firstName}. Your booking for <strong>${bookingPayload.dateFrom} (${timeFrom} – ${timeTo})</strong> has been sent straight to our Steam King schedule. We will text ${bookingPayload.mobilePhone} shortly to confirm.`;
         feedback.classList.remove("hidden");
