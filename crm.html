@@ -588,6 +588,16 @@
       if (!silent) render();
     }
 
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBsYrOGdmZrLQN1u6QYkbqo1GE0gFYzv9U",
+      authDomain: "steam-king-crm.firebaseapp.com",
+      projectId: "steam-king-crm",
+      storageBucket: "steam-king-crm.firebasestorage.app",
+      messagingSenderId: "320143934827",
+      appId: "1:320143934827:web:0c33a0741b724616a4f82e",
+      measurementId: "G-Y9MKYNYD3N"
+    };
+
     async function initCloudPersistence() {
       let configObj = null;
       if (typeof __firebase_config !== "undefined" && __firebase_config) {
@@ -600,8 +610,7 @@
         }
       }
       if (!configObj || !configObj.apiKey) {
-        cloudSyncStatus = "Local Mode";
-        return;
+        configObj = DEFAULT_FIREBASE_CONFIG;
       }
 
       try {
